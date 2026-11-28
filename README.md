@@ -8,6 +8,7 @@ Install all the ISO
 2. Windows 11 Enterprice
 3. Kali Linux / Black Arch
 
+---
 ### Step 2:
 
 I configured it using QEMU with the following enabled 
@@ -21,7 +22,7 @@ I configured it using QEMU with the following enabled
 
 - **Arch Linux:** `sudo pacman -S edk2-ovmf swtpm `
 
-**2.Customize Configuration Before Installing:**virt-manager Wizard.
+**2.Customize Configuration Before Installing:**
 
 On **Step 5 of 5** (the final summary screen before clicking Finish) while installing win 11 server, check the box labeled **"Customize configuration before install"**, then click **Finish**.
 
@@ -38,6 +39,9 @@ Confirm on the **Overview** tab that **Chipset** is set to **Q35** (Secure Boot 
 Click **Begin Installation** at the top-left corner of the configuration window to boot the Windows installer with UEFI Secure Boot and TPM 2.0 active.
 
 ![VM info](VM%20info.png)
+
+
+---
 
 ### Step 3 - Setting Up the Lab Networking
 
