@@ -12,7 +12,7 @@ Install all the ISO
 
 I configured it using QEMU with the following enabled 
 
->[!INFO]
+>[!INFO]  
 > To enable **Secure Boot** on a QEMU/KVM virtual machine in `virt-manager`, you must configure the VM to use a **UEFI firmware image with Secure Boot (`secboot`) support** instead of the default Legacy BIOS.
 
 **Configuring Secure Boot and TPM**
