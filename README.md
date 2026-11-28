@@ -17,7 +17,7 @@ I configured it using QEMU with the following enabled
 
 **Configuring Secure Boot and TPM**
 
-**1.Install the OVMF UEFI Firmware Package:**Prerequisite — Host Terminal.
+**1.Install the OVMF UEFI Firmware Package:**
 
 - **Arch Linux:** `sudo pacman -S edk2-ovmf swtpm `
 
@@ -25,19 +25,19 @@ I configured it using QEMU with the following enabled
 
 On **Step 5 of 5** (the final summary screen before clicking Finish) while installing win 11 server, check the box labeled **"Customize configuration before install"**, then click **Finish**.
 
-**3.Select UEFI + Secure Boot Firmware:**Overview Tab.
+**3.Select UEFI + Secure Boot Firmware:**
 
 In the left sidebar of the hardware configuration window, select **Overview**. Under **Hypervisor Details**, locate the **Firmware** dropdown menu and select an option containing both **UEFI** and **secboot** (for example: `UEFI x86_64: /usr/share/edk2/x64/OVMF_CODE.secboot.4m.fd` or `OVMF_CODE_4M.secboot.fd`). Click **Apply** in the bottom right.
 
-**4.Verify Chipset and Add TPM 2.0:**Overview & Add Hardware.
+**4.Verify Chipset and Add TPM 2.0:**
 
 Confirm on the **Overview** tab that **Chipset** is set to **Q35** (Secure Boot requires Q35 rather than i440FX). Next, click **Add Hardware** at the bottom left, select **TPM**, ensure **Model** is `CRB` and **Version** is `2.0`, and click **Finish**.
 
-**5.Begin Installation:**Top Left Toolbar.
+**5.Begin Installation:**
 
 Click **Begin Installation** at the top-left corner of the configuration window to boot the Windows installer with UEFI Secure Boot and TPM 2.0 active.
 
-![[VM info.png]]
+![VM info](VM%20info.png)
 
 ### Step 3 - Setting Up the Lab Networking
 
@@ -47,8 +47,8 @@ In the main `virt-manager` window, go to **Edit > Connection Details > Virtual N
 
 Keep your existing **NIC** connected to `default` (this gives `DC01` internet access), then click **Add Hardware** at the bottom left, choose **Network**, pick `lab-isolated` from the Network source dropdown, and click **Finish**.
 
-![[network config in vm.png]]
+![network config in vm](network%20config%20in%20vm.png)
 
 **Set the Static IP on Ethernet 2**
 
-![[network configuration.png|700]]
+![700](network%20configuration.png)
