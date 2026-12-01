@@ -1,6 +1,6 @@
 {
   "alwaysUpdateLinks": true,
   "newFileLocation": "current",
-  "attachmentFolderPath": "Configuration",
+  "attachmentFolderPath": "./",
   "newLinkFormat": "relative"
 }

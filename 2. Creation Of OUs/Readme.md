@@ -44,6 +44,24 @@ After `DC01` restarts and you log back in, open **Server Manager > Tools > Activ
 2. **Create the 5 Organizational Units (Folders)**
     
     - Right-click **`corp.local`** on the left, click **New > Organizational Unit**, type **`Tier0`**, uncheck _Protect container from accidental deletion_, and click **OK**.
+    
+3. **Create the 3 Security Groups**
+    
+    - Right-click the **`Tier0`** folder > **New > Group**, name it **`Tier0_Admins`** (Global / Security), and click **OK**.
+        
+    - Repeat to create **`Tier1_Admins`** inside `Tier1`, and **`Tier2_Admins`** inside `Tier2`.
+        
+    - _Verification:_ Each Tier folder contains its matching admin security group.
+    
+4. **Create the 3 Vulnerable Users**
+    
+    - **User 1 (`svc_sql` — Kerberoasting):** Right-click **`ServiceAccounts`** > **New > User**, enter `svc_sql` for First name and User logon name, set password to `Password123!` (check _Password never expires_), and click **Finish**. Then double-click **`svc_sql`**, open the **Attribute Editor** tab, find **`servicePrincipalName`**, click **Edit**, add `MSSQLSvc/dc01.corp.local:1433`, and click **OK**.
+        
+    - **User 2 (`svc_legacy` — AS-REP Roasting):** Create `svc_legacy` inside **`ServiceAccounts`** with password `LegacyPass2024!`. Double-click **`svc_legacy`**, go to the **Account** tab, scroll down under _Account options_ and check **Do not require Kerberos preauthentication**, then click **OK**.
+        
+    - **User 3 (`it_backup` — DCSync):** Create `it_backup` inside **`Tier1`** with password `BackupAdmin2024!`. Right-click **`corp.local`** at the top > **Properties > Security tab > Add**, type `it_backup`, select it, and check **Allow** for both **Replicating Directory Changes** and **Replicating Directory Changes All**, then click **OK**.
+        
+    - _Verification:_ All 3 users appear in their folders with their respective SPN, pre-auth, and replication permissions configured.
 
 ---
 ## Through Command:
