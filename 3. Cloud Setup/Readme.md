@@ -8,7 +8,7 @@ In the Entra admin center, go to **Identity > Users > All users > New user > Cre
 Create a user like `admin@<your-tenant-name>.onmicrosoft.com`, go to **Assignments**, and give it the **Global Administrator** role.
 
 
-![[azure admin id creation.png]]
+![azure admin id creation](azure%20admin%20id%20creation.png)
 
 
 
@@ -17,9 +17,12 @@ Create a user like `admin@<your-tenant-name>.onmicrosoft.com`, go to **Assignmen
 Open a private/incognito browser window, sign into [https://entra.microsoft.com](https://entra.microsoft.com) with that new `admin@....onmicrosoft.com` account, go to **Identity > Overview > Licenses > All products > Try / Buy**, and activate the **Microsoft Entra ID P2** 30-day free trial.
 
 
-![[license activation.png]]
+![license activation](license%20activation.png)
 
+Assign this subscription the admin account
 
-![[Pasted image 20261201211841.png]]
+![license assignment](license%20assignment.png)
 
-![[Pasted image 20261201212030.png]]
+We can verify whether the account is licensed or not
+
+![license verification](license%20verification.png)
