@@ -115,4 +115,4 @@ Write-Host "[+] Tiered OUs, Security Groups, and Vulnerable Accounts Successfull
 ```
 
 
-![[Pasted image 20261201220441.png]]
+![Pasted image 20261201220441](Pasted%20image%2020261201220441.png)

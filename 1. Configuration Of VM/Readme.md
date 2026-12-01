@@ -35,7 +35,7 @@ Confirm on the **Overview** tab that **Chipset** is set to **Q35** (Secure Boot 
 
 Click **Begin Installation** at the top-left corner of the configuration window to boot the Windows installer with UEFI Secure Boot and TPM 2.0 active.
 
-![VM info](Configuration/VM%20info.png)
+![VM info](VM%20info.png)
 
 
 ---
@@ -48,11 +48,11 @@ In the main `virt-manager` window, go to **Edit > Connection Details > Virtual N
 
 Keep your existing **NIC** connected to `default` (this gives `DC01` internet access), then click **Add Hardware** at the bottom left, choose **Network**, pick `lab-isolated` from the Network source dropdown, and click **Finish**.
 
-![network config in vm](Configuration/network%20config%20in%20vm.png)
+![network config in vm](network%20config%20in%20vm.png)
 
 **Set the Static IP on Ethernet 2**
 
-![network config in server](Configuration/network%20configuration.png)
+![network config in server](network%20configuration.png)
 
 
 >[!Note]

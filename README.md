@@ -1,6 +1,6 @@
 # Hybrid-AD-Entra-ID-Attack-Defense-Lab
 
-## 1. [Configuring the Lab](1.%20Configuration/Readme.md)
+## 1. [Configuring the Lab](1.%20Configuration%20Of%20VM/Readme.md)
 
 ### What have we done :
  
