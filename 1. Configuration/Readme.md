@@ -61,7 +61,7 @@ Keep your existing **NIC** connected to `default` (this gives `DC01` internet ac
 
 ### Step 4 
 
-**3.Install Active Directory and DNS:**Administrator PowerShell.
+**3.Install Active Directory and DNS:** Administrator PowerShell.
 
 Click the Windows **Start** button, type `PowerShell`, right-click **Windows PowerShell**, and click **Run as administrator**. Paste and run these two commands one after the other:
 

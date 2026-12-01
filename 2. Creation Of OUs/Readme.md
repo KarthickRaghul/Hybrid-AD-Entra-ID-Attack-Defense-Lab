@@ -114,3 +114,5 @@ Set-Acl "AD:$domainDN" -AclObject $acl
 Write-Host "[+] Tiered OUs, Security Groups, and Vulnerable Accounts Successfully Provisioned." -ForegroundColor Green
 ```
 
+
+![[Pasted image 20261201220441.png]]
