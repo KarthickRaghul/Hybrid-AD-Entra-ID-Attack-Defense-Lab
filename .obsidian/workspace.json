@@ -41,7 +41,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "1. Configuration/Readme.md",
+                "file": "2. Creation Of OUs/Readme.md",
                 "mode": "source",
                 "source": false
               },
@@ -64,7 +64,7 @@
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -229,11 +229,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "7b5db9148f9f173e",
+  "active": "a6ceba0a9e031ea0",
   "lastOpenFiles": [
     "1. Configuration/Readme.md",
-    "Theory.md",
     "2. Creation Of OUs/Readme.md",
+    "Theory.md",
     "2. Creation Of OUs",
     "README.md",
     "project guide.pdf",
