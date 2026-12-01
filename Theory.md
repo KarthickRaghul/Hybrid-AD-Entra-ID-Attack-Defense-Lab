@@ -23,3 +23,11 @@
     2. **`svc_legacy` (AS-REP Roasting target):** An account where "Kerberos Pre-Authentication" is turned off (`DoesNotRequirePreAuth = $true`). An attacker doesn't even need a password to ask `DC01` for a crackable hash for this user.
         
     3. **`it_backup` (DCSync target):** A Tier 1 backup user that was accidentally given "Directory Replication" permissions on the whole domain. This lets the user pretend to be a Domain Controller and download every password hash in `corp.local`.
+
+- **What is a Hybrid Identity?** Right now, your users (`it_backup`, `svc_sql`) only exist on your local server (`DC01`). In real companies, employees use both local computers and cloud apps (Microsoft 365, Azure, Teams). Connecting your local Active Directory to **Microsoft Entra ID** creates a **Hybrid Identity**—so users can log into both local machines and cloud apps with the **same username and password**.
+    
+- **How Password Hash Sync (PHS) works safely:** Entra Connect Sync does **not** send your real passwords to the cloud. Instead, it reads the password's scrambled fingerprint (NTLM hash) from `DC01`, scrambles it a second time using heavy encryption (SHA-256 + PBKDF2 with 1,000 rounds), and sends only that double-scrambled hash to Microsoft's cloud.
+    
+- **Why we NEVER sync Tier 0 accounts:** If a hacker breaks into your cloud account, they shouldn't be able to take over your local Domain Controller. So when we configure the sync tool, we **only sync `Tier1` and `Tier2` folders** and block `Tier0` (and Domain Admins) from ever going to the cloud.
+    
+- **Important 2026 Platform Rule:** Microsoft is retiring legacy login methods for Entra Connect Sync in April 2027, so you must download the installer directly from the **Microsoft Entra admin center** (`v2.6.84.0` or newer, such as `v2.6.92.0`) and use **Application-Based Authentication** during setup.

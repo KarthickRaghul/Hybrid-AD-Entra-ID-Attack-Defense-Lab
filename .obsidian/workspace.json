@@ -55,7 +55,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "1. Configuration/Readme.md",
+                "file": "2. Creation Of OUs/Readme.md",
                 "mode": "source",
                 "source": false
               },
@@ -229,12 +229,12 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "139a97d632cdebd9",
+  "active": "7b5db9148f9f173e",
   "lastOpenFiles": [
-    "2. Creation Of OUs/Readme.md",
     "1. Configuration/Readme.md",
-    "2. Creation Of OUs",
     "Theory.md",
+    "2. Creation Of OUs/Readme.md",
+    "2. Creation Of OUs",
     "README.md",
     "project guide.pdf",
     "1. Configuring the Lab",
