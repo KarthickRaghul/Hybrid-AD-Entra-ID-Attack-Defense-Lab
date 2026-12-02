@@ -20,8 +20,23 @@
               "icon": "lucide-file",
               "title": "Readme"
             }
+          },
+          {
+            "id": "a91bc085540210dd",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "5. Enabling Zero Trust/Readme.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Readme"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -186,27 +201,28 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "139a97d632cdebd9",
+  "active": "a91bc085540210dd",
   "lastOpenFiles": [
-    "4. Install Entra Connect Sync/Pasted image 20261201224046.png",
-    "4. Install Entra Connect Sync/Pasted image 20261201224033.png",
-    "4. Install Entra Connect Sync/Pasted image 20261201222016.png",
-    "4. Install Entra Connect Sync/Pasted image 20261201221720.png",
-    "4. Install Entra Connect Sync/Pasted image 20261201221603.png",
+    "4. Install Entra Connect Sync/Readme.md",
+    "4. Install Entra Connect Sync/Verification.png",
+    "4. Install Entra Connect Sync/Required components.png",
+    "4. Install Entra Connect Sync/Success image.png",
+    "4. Install Entra Connect Sync/domain OU filtering.png",
+    "4. Install Entra Connect Sync/Microsoft entra sign in.png",
+    "4. Install Entra Connect Sync/AD Forest account.png",
     "4. Install Entra Connect Sync/Pasted image 20261201221447.png",
     "4. Install Entra Connect Sync/Pasted image 20261201221445.png",
-    "4. Install Entra Connect Sync/Pasted image 20261201221442.png",
-    "4. Install Entra Connect Sync/Pasted image 20261201221124.png",
-    "4. Install Entra Connect Sync/Pasted image 20261201221056.png",
-    "4. Install Entra Connect Sync/Pasted image 20261201215921.png",
-    "4. Install Entra Connect Sync/Readme.md",
+    "4. Install Entra Connect Sync/connect directories.png",
+    "4. Install Entra Connect Sync/Password Hash Synchronisation.png",
+    "5. Enabling Zero Trust/Readme.md",
+    "5. Enabling Zero Trust",
+    "project guide.pdf",
+    "1. Configuration Of VM/Readme.md",
+    "2. Creation Of OUs/Readme.md",
     "3. Cloud Setup/Readme.md",
+    "README.md",
     "Theory.md",
     "4. Install Entra Connect Sync",
-    "2. Creation Of OUs/Readme.md",
-    "1. Configuration Of VM/Readme.md",
-    "README.md",
-    "project guide.pdf",
     "Configuration",
     "3. Cloud Setup",
     "Untitled.md",
