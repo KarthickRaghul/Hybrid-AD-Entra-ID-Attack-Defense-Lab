@@ -6,11 +6,11 @@ You already created **`CA01-Require-MFA-All-Users`**. Go to **Entra ID - Protect
 
 - **Users:** All users (Exclude your Break-Glass Global Admin account)
 - **Target resources:** All cloud apps
-- **Conditions - Client apps:** Check **Exchange ActiveSync clients** and **Other clients**
+- **Conditions - Client apps:** Check **Exchange ActiveSync clients** and **Other clients** *(leave Browser and Mobile apps/desktop clients unchecked)*
 - **Grant:** **Block access**
 - **Enable policy:** **On**
 
-![Proof - CA02 Block Legacy Auth](ca02-block-legacy-auth.png)
+![CA02 Block Legacy Auth](Images/ca02-block-legacy-auth.jpg)
 
 ---
 
@@ -23,7 +23,9 @@ You already created **`CA01-Require-MFA-All-Users`**. Go to **Entra ID - Protect
 - **Session:** Sign-in frequency - **Every time**
 - **Enable policy:** **On**
 
-![Proof - CA03 Risk Based Access](ca03-risk-based-access.png)
+![CA03 Risk Based Access](Images/ca03-risk-based-access.jpg)
+
+![All Conditional Access Policies On](Images/ca-policies-all-on.jpg)
 
 ---
 
@@ -36,8 +38,13 @@ Go to **Computer Configuration - Policies - Windows Settings - Security Settings
 1. **Account Logon:**
    - `Audit Kerberos Authentication Service` -> **Success, Failure**
    - `Audit Kerberos Service Ticket Operations` -> **Success, Failure**
+
+![Advanced Audit Policy - Kerberos](Images/audit-kerberos.jpg)
+
 2. **DS Access:**
    - `Audit Directory Service Access` -> **Success, Failure**
+
+![Advanced Audit Policy - DS Access](Images/audit-ds-access.jpg)
 
 Run `gpupdate /force` in Administrator PowerShell on `DC01`, then apply the Domain-Root SACL so `Event ID 4662` is logged for DCSync:
 
@@ -45,7 +52,7 @@ Run `gpupdate /force` in Administrator PowerShell on `DC01`, then apply the Doma
 .\scripts\Enable-DCSync-SACL.ps1
 ```
 
-![Proof - Advanced Audit Policy and SACL](audit-policy-sacl.png)
+![Domain-Root SACL Applied](Images/audit-policy-sacl.jpg)
 
 ---
 
@@ -58,16 +65,18 @@ Create these three GPOs in **`gpmc.msc`** (keep them unlinked until after you ca
    - **Deny log on locally:** `CORP\Tier0_Admins`, `CORP\Domain Admins`
    - **Deny log on through Remote Desktop Services:** `CORP\Tier0_Admins`, `CORP\Domain Admins`
    - **Deny access to this computer from the network:** `CORP\Tier0_Admins`, `CORP\Domain Admins`
+
+![GPO Tier 0-2 Isolation](Images/gpo-tier-isolation.jpg)
+
 2. **`GPO-SMB-Signing`** (Link to `corp.local` after attacks):
    - **Computer Configuration - Policies - Windows Settings - Security Settings - Local Policies - Security Options**
    - `Microsoft network server: Digitally sign communications (always)` -> **Enabled**
    - `Microsoft network client: Digitally sign communications (always)` -> **Enabled**
+
+![GPO SMB Signing](Images/gpo-smb-signing.jpg)
+
 3. **`GPO-LDAP-Signing-ChannelBinding`** (Link to `OU=Domain Controllers` after attacks):
    - `Domain controller: LDAP server signing requirements` -> **Require signing**
    - `Domain controller: LDAP server channel binding token requirements` -> **Always**
 
-### Verification
-
-Run `gpresult /r` on `DC01` and `WS01` after linking the GPOs in Phase 2.
-
-![Proof - GPO Links and gpresult](gpo-verification.png)
+![GPO LDAP Signing and Channel Binding](Images/gpo-ldap-signing.jpg)

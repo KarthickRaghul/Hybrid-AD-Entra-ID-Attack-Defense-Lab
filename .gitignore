@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.obsidian/workspace.json
+8. Python Audit Scanner/audit_report.json
+kerberoast_hashes.txt
+asrep_hashes.txt
+users.txt
+azurehound_before.json
+*.hashes.txt
+.obsidian/
