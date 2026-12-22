@@ -1,38 +1,38 @@
 ### Download the Entra Connect Sync Installer
 
-![Pasted image 20261201221001](donwloading%20connect%20sync.png)
+![Pasted image 20261201221001](Images/donwloading%20connect%20sync.png)
 
 In the left sidebar, go to **Entra ID - Entra Connect - Connect Sync** (or search `Entra Connect` in the top search bar) and click **Download Connect Sync Agent** to save `AzureADConnect.msi`
 ### Launch Setup Using Customize (Not Express)
 
-![Pasted image 20261201220732](Express%20Settings%20page.png)
+![Pasted image 20261201220732](Images/Express%20Settings%20page.png)
 
 On the **Express Settings** screen, click **Customize** so you can block `Tier0` accounts from syncing to the cloud.
 
 ### Installing
 
-![Pasted image 20261201221056](Required%20components.png)
+![Pasted image 20261201221056](Images/Required%20components.png)
 
 ### Enable Password Hash Sync and Connect Both Directories
 
-![Pasted image 20261201221124](Password%20Hash%20Synchronisation.png)
+![Pasted image 20261201221124](Images/Password%20Hash%20Synchronisation.png)
 
 In connect your directories add `corp.local`
 
-![connect directories](connect%20directories.png)
+![connect directories](Images/connect%20directories.png)
 
 On **Connect your directories**, select `corp.local`, click **Add Directory**, choose **Create new AD account**, and enter `CORP\Administrator` with your local Domain Admin password.
 
-![Pasted image 20261201221603](AD%20Forest%20account.png)
+![Pasted image 20261201221603](Images/AD%20Forest%20account.png)
 
 
 On **Microsoft Entra sign-in configuration**, check **Continue without matching all UPN suffixes to verified domains** and click **Next**. 
 
-![Pasted image 20261201221720](Microsoft%20entra%20sign%20in.png)
+![Pasted image 20261201221720](Images/Microsoft%20entra%20sign%20in.png)
 
 ### Sync Only Tier1 and Tier2 Folders
 
-![Pasted image 20261201222016](domain%20OU%20filtering.png)
+![Pasted image 20261201222016](Images/domain%20OU%20filtering.png)
 
 
 
@@ -57,9 +57,9 @@ w32tm /query /status
 
 ### Setup Success Message
 
-![Pasted image 20261201224046](Success%20image.png)
+![Pasted image 20261201224046](Images/Success%20image.png)
 
 
 ### Verification
 
-![Verification](Verification.png)
+![Verification](Images/Verification.png)

@@ -26,10 +26,10 @@ End-to-end hybrid identity engineering, adversary emulation, and detection/SOAR 
 
 ## MITRE ATT&CK Coverage Matrix
 
-| Technique | ATT&CK ID | Emulation Tooling | Key Telemetry | Remediation / Control |
-| :--- | :--- | :--- | :--- | :--- |
-| Kerberoasting | `T1558.003` | `impacket-GetUserSPNs` + `hashcat` | Event ID `4769` (`0x17`) | Enforce `AES128`/`AES256` + 32-char password / gMSA |
-| AS-REP Roasting | `T1558.004` | `impacket-GetNPUsers` | Event ID `4768` (`PreAuthType: 0`) | Enable Kerberos Pre-Authentication |
-| DCSync | `T1003.006` | `impacket-secretsdump` | Event ID `4662` (`0x100` + Replication GUIDs) | Revoke `Replicating Directory Changes` ACLs + Domain SACL |
-| AD / Entra Enumeration | `T1069.002` / `T1087.002` | `bloodhound-python` / `azurehound` | LDAP & Graph queries | Tier 0–2 Isolation GPO + Before/After BloodHound verification |
-| OAuth / App Secret Abuse | `T1098.001` / `T1550.001` | `roadtx` / `roadrecon` | Entra `AuditLogs` | Python Graph scanner + Sentinel KQL + Logic App SOAR |
+| Technique                | ATT&CK ID                 | Emulation Tooling                  | Key Telemetry                                 | Remediation / Control                                         |
+| :----------------------- | :------------------------ | :--------------------------------- | :-------------------------------------------- | :------------------------------------------------------------ |
+| Kerberoasting            | `T1558.003`               | `impacket-GetUserSPNs` + `hashcat` | Event ID `4769` (`0x17`)                      | Enforce `AES128`/`AES256` + 32-char password / gMSA           |
+| AS-REP Roasting          | `T1558.004`               | `impacket-GetNPUsers`              | Event ID `4768` (`PreAuthType: 0`)            | Enable Kerberos Pre-Authentication                            |
+| DCSync                   | `T1003.006`               | `impacket-secretsdump`             | Event ID `4662` (`0x100` + Replication GUIDs) | Revoke `Replicating Directory Changes` ACLs + Domain SACL     |
+| AD / Entra Enumeration   | `T1069.002` / `T1087.002` | `bloodhound-python` / `azurehound` | LDAP & Graph queries                          | Tier 0–2 Isolation GPO + Before/After BloodHound verification |
+| OAuth / App Secret Abuse | `T1098.001` / `T1550.001` | `roadtx` / `roadrecon`             | Entra `AuditLogs`                             | Python Graph scanner + Sentinel KQL + Logic App SOAR          |
