@@ -36,5 +36,5 @@ Go to **ID Governance - Privileged Identity Management - Microsoft Entra roles -
 
 ## Domain-Join Win 11 to corp.local and Move to Tier2 OU
 
-![[Images/Pasted image 20261208164028.png]]
+![Pasted image 20261208164028](Images/Pasted%20image%2020261208164028.png)
 
