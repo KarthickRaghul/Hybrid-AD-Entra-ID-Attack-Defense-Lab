@@ -13,7 +13,7 @@ Open `http://localhost:8080` (get the initial admin password from `docker compos
 ```bash
 pip install bloodhound-ce
 
-bloodhound-python -c All -u "svc_sql" -p "Password123!" -d corp.local -dc dc01.corp.local -ns 192.168.56.10
+bloodhound-ce-python -c All -u 'svc_sql' -p 'Password123!' -d corp.local -dc ws01.corp.local -ns 192.168.56.10 --zip
 
 azurehound list --tenant "<your-tenant-id>.onmicrosoft.com" -u "admin@<your-tenant>.onmicrosoft.com" -p "<YourPassword>" --json azurehound_before.json
 ```
@@ -120,4 +120,4 @@ Write-Host "[+] it_backup hardened: DCSync replication ACLs revoked." -Foregroun
 ```
 3. Re-run `bloodhound-python` from `KALI01` and verify **0 paths** to Domain Admin.
 
-![Proof - BloodHound AFTER Hardening](bloodhound-after.png)
+![Proof - BloodHound AFTER Hardening](Images/bloodhound-after.jpg)

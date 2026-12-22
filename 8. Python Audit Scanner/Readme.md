@@ -11,7 +11,7 @@ Go to **Entra ID - App registrations - + New registration**, name it **`Hybrid-I
    - `Directory.Read.All`
 4. Click **Grant admin consent**.
 
-![Proof - App Registration and API Permissions](scanner-app-registration.png)
+![Proof - App Registration and API Permissions](Images/scanner-app-registration.png)
 
 ---
 
@@ -40,4 +40,4 @@ python3 audit_scanner.py --output audit_report.json
 
 Run once **before** remediation (to flag `svc_sql`, `svc_legacy`, non-MFA users, and stale secrets) and once **after** remediation (to confirm on-prem findings are empty `[]`).
 
-![Proof - Python Audit Scanner Output](scanner-output-proof.png)
+![Proof - Python Audit Scanner Output](Images/scanner-output-proof.jpg)
