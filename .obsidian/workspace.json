@@ -27,7 +27,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "5. Enabling Zero Trust/Readme.md",
+                "file": "6. GPO Hardening and Audit Policy/Readme.md",
                 "mode": "source",
                 "source": false
               },
@@ -203,10 +203,10 @@
   },
   "active": "a91bc085540210dd",
   "lastOpenFiles": [
+    "5. Enabling Zero Trust/Readme.md",
     "5. Enabling Zero Trust/Pasted image 20261208164028.png",
     "5. Enabling Zero Trust/Pasted image 20261208162337.png",
     "5. Enabling Zero Trust/Pasted image 20261208162339.png",
-    "5. Enabling Zero Trust/Readme.md",
     "5. Enabling Zero Trust/Pasted image 20261208161515.png",
     "5. Enabling Zero Trust/Pasted image 20261208161356.png",
     "4. Install Entra Connect Sync/Readme.md",
@@ -215,7 +215,6 @@
     "5. Enabling Zero Trust/Pasted image 20261202162405.png",
     "5. Enabling Zero Trust/Pasted image 20261202163152.png",
     "4. Install Entra Connect Sync/Verification.png",
-    "4. Install Entra Connect Sync/Required components.png",
     "5. Enabling Zero Trust",
     "project guide.pdf",
     "1. Configuration Of VM/Readme.md",
