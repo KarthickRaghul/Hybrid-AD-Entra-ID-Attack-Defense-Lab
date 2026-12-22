@@ -23,7 +23,24 @@ Create all 4 rules from [`kql-rules.kql`](kql-rules.kql), mapping `Account` and 
 
 1. Create a **Logic App (Consumption)** named **`SOAR-Revoke-Compromised-Sessions`**.
 2. Go to **Identity - System assigned**, turn **Status** to **On**, and copy the **Object (principal) ID**.
-3. Run [`Grant-LogicAppGraphPerm.ps1`](Grant-LogicAppGraphPerm.ps1) in PowerShell to assign `User.RevokeSessions.All`.
+3. Run the following in PowerShell to assign `User.RevokeSessions.All` to the Logic App's System-Assigned Managed Identity:
+
+```powershell
+$LogicAppManagedIdentityObjectId = "<LogicApp-ManagedIdentity-ObjectID>"
+
+Connect-MgGraph -Scopes "AppRoleAssignment.ReadWrite.All", "Application.Read.All"
+
+$graphSp = Get-MgServicePrincipal -Filter "appId eq '00000300-0000-0000-c000-000000000000'"
+$role = $graphSp.AppRoles | Where-Object { $_.Value -eq "User.RevokeSessions.All" }
+
+New-MgServicePrincipalAppRoleAssignment `
+    -ServicePrincipalId $LogicAppManagedIdentityObjectId `
+    -PrincipalId $LogicAppManagedIdentityObjectId `
+    -ResourceId $graphSp.Id `
+    -AppRoleId $role.Id
+
+Write-Host "[+] Assigned User.RevokeSessions.All to Logic App Managed Identity." -ForegroundColor Green
+```
 4. In **Logic App Designer**, wire:
    - **Trigger:** `Microsoft Sentinel incident`
    - **Action 1:** `Entities - Get Accounts`

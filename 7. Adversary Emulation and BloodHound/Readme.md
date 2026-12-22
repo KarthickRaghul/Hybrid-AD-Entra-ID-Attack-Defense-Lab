@@ -81,7 +81,43 @@ Add a test client secret to a non-prod App Registration in Entra ID to generate 
 ### Step 3: Enforce Hardening & Capture "AFTER" Graph
 
 1. Link **`GPO-Tier0-2-Isolation`**, **`GPO-SMB-Signing`**, and **`GPO-LDAP-Signing-ChannelBinding`** in `gpmc.msc` and run `gpupdate /force` on `DC01` and `WS01`.
-2. Run [`scripts/Remediate-VulnerableAccounts.ps1`](scripts/Remediate-VulnerableAccounts.ps1) in Administrator PowerShell on `DC01` to enforce `AES128`/`AES256` on `svc_sql`, enable Pre-Auth on `svc_legacy`, and revoke DCSync rights from `it_backup`.
+2. Remediate the 3 vulnerable accounts by running the following in Administrator PowerShell on `DC01` (enforces `AES128`/`AES256` on `svc_sql`, enables Pre-Auth on `svc_legacy`, and revokes DCSync rights from `it_backup`):
+
+```powershell
+Import-Module ActiveDirectory
+
+# 1. Remediate svc_sql (AES-only encryption + strong random 32-char password)
+$rngChars = -join ((33..126) | Get-Random -Count 32 | ForEach-Object { [char]$_ })
+$newPass = ConvertTo-SecureString $rngChars -AsPlainText -Force
+Set-ADAccountPassword -Identity "svc_sql" -Reset -NewPassword $newPass
+Set-ADUser -Identity "svc_sql" -KerberosEncryptionType AES128, AES256
+Write-Host "[+] svc_sql hardened: AES128/AES256 enforced and password rotated." -ForegroundColor Green
+
+# 2. Remediate svc_legacy (Enable Kerberos Pre-Authentication)
+Set-ADAccountControl -Identity "svc_legacy" -DoesNotRequirePreAuth $false
+Write-Host "[+] svc_legacy hardened: Kerberos Pre-Authentication re-enabled." -ForegroundColor Green
+
+# 3. Remediate it_backup (Revoke DCSync replication rights from domain root)
+$domainDN = (Get-ADDomain).DistinguishedName
+$adPath = "AD:$domainDN"
+$acl = Get-Acl -Path $adPath
+$sid = (Get-ADUser -Identity "it_backup").SID
+
+$replicationGuids = @(
+    [GUID]"1131f6aa-9c07-11d1-f79f-00c04fc2dcd2",
+    [GUID]"1131f6ad-9c07-11d1-f79f-00c04fc2dcd2"
+)
+
+foreach ($rule in @($acl.Access)) {
+    if ($rule.IdentityReference.Translate([System.Security.Principal.SecurityIdentifier]) -eq $sid -and
+        $replicationGuids -contains $rule.ObjectType) {
+        $acl.RemoveAccessRule($rule) | Out-Null
+    }
+}
+
+Set-Acl -Path $adPath -AclObject $acl
+Write-Host "[+] it_backup hardened: DCSync replication ACLs revoked." -ForegroundColor Green
+```
 3. Re-run `bloodhound-python` from `KALI01` and verify **0 paths** to Domain Admin.
 
 ![Proof - BloodHound AFTER Hardening](bloodhound-after.png)

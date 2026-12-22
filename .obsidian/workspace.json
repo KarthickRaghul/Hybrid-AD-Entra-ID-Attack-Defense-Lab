@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "5. Enabling Zero Trust/Readme.md",
+                "file": "6. GPO Hardening and Audit Policy/Readme.md",
                 "mode": "source",
                 "source": false
               },
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "5. Enabling Zero Trust/Readme.md",
+                "file": "6. GPO Hardening and Audit Policy/Readme.md",
                 "collapseAll": true,
                 "extraContext": true,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "5. Enabling Zero Trust/Readme.md",
+                "file": "6. GPO Hardening and Audit Policy/Readme.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "5. Enabling Zero Trust/Readme.md",
+                "file": "6. GPO Hardening and Audit Policy/Readme.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -176,7 +176,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "5. Enabling Zero Trust/Readme.md"
+                "file": "6. GPO Hardening and Audit Policy/Readme.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -211,17 +211,21 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "e0c53afdaf0af98a",
+  "active": "e8493fa3a6020617",
   "lastOpenFiles": [
+    "7. Adversary Emulation and BloodHound/Readme.md",
+    "5. Enabling Zero Trust/Readme.md",
+    "6. GPO Hardening and Audit Policy/Images/gpo-ldap-signing.jpg",
+    "6. GPO Hardening and Audit Policy/Images/gpo-smb-signing.jpg",
+    "6. GPO Hardening and Audit Policy/Images/gpo-tier-isolation.jpg",
+    "6. GPO Hardening and Audit Policy/Images/audit-policy-sacl.jpg",
+    "6. GPO Hardening and Audit Policy/Images/audit-ds-access.jpg",
+    "6. GPO Hardening and Audit Policy/Images/audit-kerberos.jpg",
+    "6. GPO Hardening and Audit Policy/Images/ca-policies-all-on.jpg",
+    "6. GPO Hardening and Audit Policy/Images/ca03-risk-based-access.jpg",
+    "6. GPO Hardening and Audit Policy/Images/ca02-block-legacy-auth.jpg",
+    "5. Enabling Zero Trust/Images/ca01-enabled-on.jpg",
     "4. Install Entra Connect Sync/Readme.md",
-    "5. Enabling Zero Trust/Images/Pasted image 20261202160542.png",
-    "4. Install Entra Connect Sync/Images/Required components.png",
-    "4. Install Entra Connect Sync/Images/AD Forest account.png",
-    "3. Cloud Setup/Images/license verification.png",
-    "3. Cloud Setup/Images/azure admin id creation.png",
-    "1. Configuration Of VM/Images/network config in vm.png",
-    "1. Configuration Of VM/Images/VM info.png",
-    "1. Configuration Of VM/Images/network configuration.png",
     "9. Sentinel KQL and Logic App SOAR/Images",
     "8. Python Audit Scanner/Images",
     "7. Adversary Emulation and BloodHound/Images",
@@ -235,11 +239,7 @@
     "README.md",
     "8. Python Audit Scanner/Readme.md",
     "9. Sentinel KQL and Logic App SOAR/Readme.md",
-    "7. Adversary Emulation and BloodHound/Readme.md",
     "6. GPO Hardening and Audit Policy/Readme.md",
-    "5. Enabling Zero Trust/Readme.md",
-    "5. Enabling Zero Trust/Images/Pasted image 20261208164028.png",
-    "5. Enabling Zero Trust/Pasted image 20261208162337.png",
     "5. Enabling Zero Trust",
     "2. Creation Of OUs/Readme.md",
     "3. Cloud Setup/Readme.md",
