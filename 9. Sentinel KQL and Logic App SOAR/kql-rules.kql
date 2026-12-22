@@ -1,0 +1,51 @@
+// ============================================================================
+// Detection 1: Kerberoasting Activity (MITRE ATT&CK T1558.003)
+// Entity Mapping: Account -> TargetUserName | IP -> IpAddress
+// ============================================================================
+SecurityEvent
+| where EventID == 4769
+| where TicketEncryptionType == "0x17"
+| where ServiceName !endswith "$" and ServiceName != "krbtgt"
+| summarize RequestCount = count(), TargetServices = make_set(ServiceName)
+    by TargetUserName, IpAddress, bin(TimeGenerated, 10m)
+| where RequestCount >= 1
+| extend AccountCustomEntity = TargetUserName, IPCustomEntity = IpAddress
+
+// ============================================================================
+// Detection 2: AS-REP Roasting Request (MITRE ATT&CK T1558.004)
+// Entity Mapping: Account -> TargetUserName | IP -> IpAddress
+// ============================================================================
+SecurityEvent
+| where EventID == 4768
+| where EventData has '<Data Name="PreAuthType">0</Data>'
+| project TimeGenerated, Computer, TargetUserName, IpAddress, ServiceName
+| extend AccountCustomEntity = TargetUserName, IPCustomEntity = IpAddress
+
+// ============================================================================
+// Detection 3: Potential DCSync Operation (MITRE ATT&CK T1003.006)
+// Entity Mapping: Account -> Account | Host -> Computer
+// ============================================================================
+SecurityEvent
+| where EventID == 4662
+| where AccessMask == "0x100"
+| where Properties has_any (
+    "1131f6aa-9c07-11d1-f79f-00c04fc2dcd2", // Replicating Directory Changes
+    "1131f6ad-9c07-11d1-f79f-00c04fc2dcd2", // Replicating Directory Changes All
+    "89e95b76-444d-4c62-991a-0facbeda640c"  // Replicating Directory Changes In Filtered Set
+)
+| where Account !endswith "$" and Account !startswith "MSOL_"
+| project TimeGenerated, Computer, Account, ObjectName, Properties
+| extend AccountCustomEntity = Account, HostCustomEntity = Computer
+
+// ============================================================================
+// Detection 4: Service Principal Credential Modification (MITRE ATT&CK T1098.001)
+// Entity Mapping: Account -> InitiatedBy
+// ============================================================================
+AuditLogs
+| where OperationName has_any (
+    "Update application – Certificates and secrets management",
+    "Add service principal credentials"
+)
+| where Result == "success"
+| project TimeGenerated, OperationName, InitiatedBy = tostring(InitiatedBy.user.userPrincipalName), TargetResources
+| extend AccountCustomEntity = InitiatedBy

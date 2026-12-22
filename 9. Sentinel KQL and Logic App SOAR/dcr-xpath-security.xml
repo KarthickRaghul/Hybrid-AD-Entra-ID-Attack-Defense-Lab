@@ -1,0 +1,8 @@
+<!-- Custom XPath 1.0 Query for Azure Monitor Agent (AMA) Data Collection Rule (DCR) -->
+<QueryList>
+  <Query Id="0" Path="Security">
+    <Select Path="Security">
+      *[System[(EventID=4624 or EventID=4625 or EventID=4662 or EventID=4672 or EventID=4768 or EventID=4769)]]
+    </Select>
+  </Query>
+</QueryList>
