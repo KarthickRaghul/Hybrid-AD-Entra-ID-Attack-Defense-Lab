@@ -26,7 +26,7 @@ Use the below settings
 ![Pasted image 20261208161515](Images/Pasted%20image%2020261208161515.png)
 
 
-![Pasted image 20261208161356](Images/Pasted%20image%2020261208161356.png)
+![CA01 Enabled On](Images/ca01-enabled-on.jpg)
 
 ## Assign an Eligible PIM Role to it_backup and Test JIT Elevation
 
