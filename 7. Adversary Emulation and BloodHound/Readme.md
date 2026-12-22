@@ -20,7 +20,7 @@ azurehound list --tenant "<your-tenant-id>.onmicrosoft.com" -u "admin@<your-tena
 
 Upload both JSON datasets into BloodHound CE, run **Shortest Paths to Domain Admins**, and capture the **BEFORE** graph showing `it_backup` -> `corp.local` via DCSync.
 
-![Proof - BloodHound BEFORE Hardening](bloodhound-before.png)
+![Proof - BloodHound BEFORE Hardening](Images/bloodhound-before.jpg)
 
 ---
 
@@ -35,7 +35,7 @@ hashcat -m 13100 kerberoast_hashes.txt /usr/share/wordlists/rockyou.txt
 
 _Verification:_ `DC01` Event Viewer logs **Event ID 4769** with `TicketEncryptionType: 0x17`.
 
-![Proof - Kerberoasting and Event 4769](kerberoasting-proof.png)
+![Proof - Kerberoasting and Event 4769](Images/kerberoasting-proof.jpg)
 
 ---
 
@@ -48,7 +48,7 @@ impacket-GetNPUsers corp.local/ -usersfile users.txt -no-pass -dc-ip 192.168.56.
 
 _Verification:_ `DC01` Event Viewer logs **Event ID 4768** with `PreAuthType: 0`.
 
-![Proof - AS-REP Roasting and Event 4768](asrep-roasting-proof.png)
+![Proof - AS-REP Roasting and Event 4768](Images/asrep-roasting-proof.jpg)
 
 ---
 
@@ -60,7 +60,7 @@ impacket-secretsdump corp.local/it_backup:BackupAdmin2024!@192.168.56.10 -just-d
 
 _Verification:_ `DC01` Event Viewer logs **Event ID 4662** with `AccessMask: 0x100` and replication GUIDs.
 
-![Proof - DCSync and Event 4662](dcsync-proof.png)
+![Proof - DCSync and Event 4662](Images/dcsync-proof.jpg)
 
 ---
 
@@ -74,7 +74,7 @@ roadrecon gather
 
 Add a test client secret to a non-prod App Registration in Entra ID to generate `AuditLogs` telemetry (`Update application – Certificates and secrets management`).
 
-![Proof - OAuth Abuse and Entra AuditLogs](oauth-abuse-proof.png)
+![Proof - OAuth Abuse and Entra AuditLogs](Images/oauth-abuse-proof.png)
 
 ---
 
