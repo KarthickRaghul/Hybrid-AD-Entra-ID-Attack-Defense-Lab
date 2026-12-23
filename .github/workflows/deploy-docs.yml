@@ -24,6 +24,12 @@ jobs:
         with:
           python-version: "3.x"
       - run: pip install mkdocs-material
+      - name: Stage docs
+        run: |
+          mkdir -p docs
+          cp README.md docs/index.md
+          cp Theory.md docs/Theory.md
+          cp -r "1."* "2."* "3."* "4."* "5."* "6."* "7."* "8."* "9."* docs/
       - run: mkdocs build
       - uses: actions/upload-pages-artifact@v3
         with:

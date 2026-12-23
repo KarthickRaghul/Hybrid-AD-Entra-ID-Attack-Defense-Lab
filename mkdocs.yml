@@ -3,20 +3,6 @@ site_description: End-to-end hybrid identity engineering, adversary emulation, a
 repo_url: https://github.com/KarthickRaghul/Hybrid-AD-Entra-ID-Attack-Defense-Lab
 repo_name: KarthickRaghul/Hybrid-AD-Entra-ID-Attack-Defense-Lab
 
-docs_dir: .
-exclude_docs: |
-  .git/
-  .github/
-  .obsidian/
-  .venv/
-  *.py
-  *.kql
-  *.xml
-  *.txt
-  *.pdf
-  *.yml
-  *.yaml
-
 theme:
   name: material
   palette:
@@ -44,7 +30,7 @@ markdown_extensions:
   - tables
 
 nav:
-  - Home: README.md
+  - Home: index.md
   - Theory & Concepts: Theory.md
   - 1. Configuration of VM: "1. Configuration Of VM/Readme.md"
   - 2. Creation of OUs: "2. Creation Of OUs/Readme.md"
