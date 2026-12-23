@@ -40,4 +40,4 @@ python3 audit_scanner.py --output audit_report.json
 
 Run once **before** remediation (to flag `svc_sql`, `svc_legacy`, non-MFA users, and stale secrets) and once **after** remediation (to confirm on-prem findings are empty `[]`).
 
-![Proof - Python Audit Scanner Output](Images/scanner-output-proof.jpg)
+![scanner-output-proof](Images/scanner-output-proof.jpg)

@@ -1,0 +1,57 @@
+site_name: Hybrid AD & Entra ID Attack-Defense Lab
+site_description: End-to-end hybrid identity engineering, adversary emulation, and Microsoft Sentinel KQL + Logic App SOAR lab.
+repo_url: https://github.com/KarthickRaghul/Hybrid-AD-Entra-ID-Attack-Defense-Lab
+repo_name: KarthickRaghul/Hybrid-AD-Entra-ID-Attack-Defense-Lab
+
+docs_dir: .
+exclude_docs: |
+  .git/
+  .github/
+  .obsidian/
+  .venv/
+  *.py
+  *.kql
+  *.xml
+  *.txt
+  *.pdf
+  *.yml
+  *.yaml
+
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to light mode
+    - scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to dark mode
+  features:
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - tables
+
+nav:
+  - Home: README.md
+  - Theory & Concepts: Theory.md
+  - 1. Configuration of VM: "1. Configuration Of VM/Readme.md"
+  - 2. Creation of OUs: "2. Creation Of OUs/Readme.md"
+  - 3. Cloud Setup: "3. Cloud Setup/Readme.md"
+  - 4. Entra Connect Sync: "4. Install Entra Connect Sync/Readme.md"
+  - 5. Enabling Zero Trust: "5. Enabling Zero Trust/Readme.md"
+  - 6. GPO Hardening & Audit Policy: "6. GPO Hardening and Audit Policy/Readme.md"
+  - 7. Adversary Emulation & BloodHound: "7. Adversary Emulation and BloodHound/Readme.md"
+  - 8. Python Audit Scanner: "8. Python Audit Scanner/Readme.md"
+  - 9. Sentinel KQL & Logic App SOAR: "9. Sentinel KQL and Logic App SOAR/Readme.md"

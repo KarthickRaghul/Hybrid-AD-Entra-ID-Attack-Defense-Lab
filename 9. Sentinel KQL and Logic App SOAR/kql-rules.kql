@@ -4,7 +4,8 @@
 // ============================================================================
 SecurityEvent
 | where EventID == 4769
-| where TicketEncryptionType == "0x17"
+| where EventData has '<Data Name="TicketEncryptionType">0x17</Data>'
+| parse EventData with * '<Data Name="ServiceName">' ServiceName '</Data>' *
 | where ServiceName !endswith "$" and ServiceName != "krbtgt"
 | summarize RequestCount = count(), TargetServices = make_set(ServiceName)
     by TargetUserName, IpAddress, bin(TimeGenerated, 10m)
@@ -18,7 +19,7 @@ SecurityEvent
 SecurityEvent
 | where EventID == 4768
 | where EventData has '<Data Name="PreAuthType">0</Data>'
-| project TimeGenerated, Computer, TargetUserName, IpAddress, ServiceName
+| project TimeGenerated, Computer, TargetUserName, IpAddress
 | extend AccountCustomEntity = TargetUserName, IPCustomEntity = IpAddress
 
 // ============================================================================

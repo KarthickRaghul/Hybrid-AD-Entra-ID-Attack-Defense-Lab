@@ -9,3 +9,4 @@ users.txt
 azurehound_before.json
 *.hashes.txt
 .obsidian/
+site/
